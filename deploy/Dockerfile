@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 RUN pnpm -r build
 
 # dotnet/sdk:10.0
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:bef136a371963aaa46ec97882845ef6f54dec15728bb4b128b1c2a400ffbc9b4 AS backend
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01 AS backend
 WORKDIR /src/backend
 COPY backend/global.json backend/Directory.Build.props backend/Directory.Packages.props backend/CutWire.Studio.slnx ./
 COPY backend/src/CutWire.Studio.Domain/*.csproj backend/src/CutWire.Studio.Domain/packages.lock.json src/CutWire.Studio.Domain/
@@ -31,7 +31,7 @@ COPY --from=web /src/web/dist /src/web/dist
 RUN dotnet publish src/CutWire.Studio.Api -c Release -r linux-x64 --no-restore -o /out
 
 # dotnet/runtime-deps:10.0
-FROM mcr.microsoft.com/dotnet/runtime-deps:10.0@sha256:fabe6d8f15c430642a1f92ba0b8d58ff81370cd34c39a182164ad13ba136d38f AS runtime
+FROM mcr.microsoft.com/dotnet/runtime-deps:11.0@sha256:68290ec568683f4ad342146591b11bf24204367e47b06cd3dfc5b0f046323613 AS runtime
 
 # Pinned deliberately: an extractor update can change behaviour, and that should
 # be a decision rather than a surprise on the next rebuild.
