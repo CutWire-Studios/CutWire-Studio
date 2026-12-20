@@ -76,16 +76,6 @@ export const apps: readonly AppEntry[] = [
     category: "create",
   },
   {
-    id: "music",
-    name: "Music Maker",
-    tagline: "Compose music for your videos.",
-    path: "/music",
-    icon: "music",
-    accent: "music",
-    status: "coming-soon",
-    category: "create",
-  },
-  {
     id: "community",
     name: "Community",
     tagline: "Browse and share what people make with CutWire.",
@@ -118,7 +108,6 @@ const tileSpecs: readonly TileSpec[] = [
   { id: "forge-audio", appId: "forge", name: "Sound Effect Maker", tagline: "Design sound effects for your edits.", icon: "audio-lines", href: "/forge/new?kind=audio" },
   { id: "themes", appId: "themes", name: "Drift Theme Maker", tagline: "Design themes for the Drift interface.", icon: "palette", href: "/themes" },
   { id: "synth", appId: "synth", name: "Synth", tagline: "Make music by stacking loops of instruments.", icon: "music", href: "https://synth.cutwire.studio" },
-  { id: "music", appId: "music", name: "Music Maker", tagline: "Compose music for your videos.", icon: "music", href: "/music" },
 ]
 
 export function getApp(id: string): AppEntry | undefined {

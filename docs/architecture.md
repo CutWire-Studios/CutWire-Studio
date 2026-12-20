@@ -5,7 +5,7 @@ CutWire runs two separate web apps today:
 - **Drift Forge** (`CutWire-Tinker`: React 19, Bun/Hono). It only stores effects in the browser's IndexedDB, so nothing can be shared or rated. Its MCP server works on throwaway server-side copies, so it can't edit a user's real project.
 - **CutWire Marketplace** (`CutWire-Marketplace`: Vue 3, Go/PocketBase). It serves stock media, SFX and Drift Assets through an API that is hard to extend.
 
-Studio replaces both with one "workspace" site. It has a launcher for creative tools, a community hub where people share content (with votes, mostly automatic moderation and strict quality gates), Forge with a cloud library and an MCP that works, a new Drift Theme Maker, and space reserved for Drift Web and future tools (music maker, etc.). The old marketplace stays live for older Drift clients. Its API is not reused; the new API is designed from scratch.
+Studio replaces both with one "workspace" site. It has a launcher for creative tools, a community hub where people share content (with votes, mostly automatic moderation and strict quality gates), Forge with a cloud library and an MCP that works, a new Drift Theme Maker, CutWire Synth, and space reserved for Drift Web and future tools. The old marketplace stays live for older Drift clients. Its API is not reused; the new API is designed from scratch.
 
 ## Decisions (confirmed)
 | Topic | Choice |
@@ -40,7 +40,7 @@ Studio replaces both with one "workspace" site. It has a launcher for creative t
 /mcp              Forge MCP (streamable HTTP, OAuth 2.1 protected)
 /files/{sha256}   blob downloads (immutable, Range support)
 ```
-**Adding a tool** means: one entry in `web/packages/apps/registry.ts`, one SPA under `web/apps/<id>`, and one `AppHost` entry on the backend (prefix, SPA fallback, optional headers). The `/edit` and `music` entries ship as `status: "coming-soon"`.
+**Adding a tool** means: one entry in `web/packages/apps/registry.ts`, one SPA under `web/apps/<id>`, and one `AppHost` entry on the backend (prefix, SPA fallback, optional headers). The `/edit` entry ships as `status: "coming-soon"`.
 
 ## Repository layout (`/home/suhasdissa/Projects/CutWire-Studio`, `git init`)
 ```
