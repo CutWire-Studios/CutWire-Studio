@@ -5,6 +5,7 @@ import { AccountMenu } from "./account/account-menu"
 import { accountRoutes } from "./account/routes"
 import { communityRoutes } from "./community/routes"
 import { marketplaceRoutes } from "./marketplace/routes"
+import { recipeRoutes } from "./recipes/routes"
 import { Launcher } from "./launcher"
 
 function ComingSoon({ title }: { title: string }) {
@@ -28,12 +29,13 @@ export function App() {
   const section = pathname.split("/")[1]
   return (
     <>
-      <AppHeader appId={section === "community" || section === "marketplace" ? section : undefined} account={() => <AccountMenu />} />
+      <AppHeader appId={section === "community" || section === "marketplace" || section === "recipes" ? section : undefined} account={() => <AccountMenu />} />
       <main className={pathname === "/" ? undefined : "container-cutwire pt-24 pb-section"}>
         <Routes>
           <Route path="/" element={<Launcher />} />
           {communityRoutes}
           {marketplaceRoutes}
+          {recipeRoutes}
           {accountRoutes}
           <Route path="*" element={<ComingSoon title="Page not found" />} />
         </Routes>

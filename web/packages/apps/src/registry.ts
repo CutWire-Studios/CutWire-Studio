@@ -10,6 +10,7 @@ export type AppIconName =
   | "audio-lines"
   | "palette"
   | "music"
+  | "bot"
 
 export interface AppEntry {
   id: string
@@ -95,6 +96,16 @@ export const apps: readonly AppEntry[] = [
     status: "live",
     category: "library",
   },
+  {
+    id: "recipes",
+    name: "AI Recipes",
+    tagline: "Videos an AI agent made in Drift through its MCP server, with the recipes behind them.",
+    path: "/recipes",
+    icon: "bot",
+    accent: "drift",
+    status: "live",
+    category: "library",
+  },
 ]
 
 type TileSpec = Omit<TileEntry, "accent" | "status" | "category"> & { category?: AppCategory }
@@ -103,6 +114,7 @@ const tileSpecs: readonly TileSpec[] = [
   { id: "edit", appId: "edit", name: "Edit Videos", tagline: "Drift Web, the Drift editor in your browser.", icon: "clapperboard", href: "/edit" },
   { id: "community", appId: "community", name: "Community", tagline: "Browse and share effects, transitions and themes.", icon: "users", href: "/community" },
   { id: "marketplace", appId: "marketplace", name: "Marketplace", tagline: "Stock footage, music, sound effects and Drift assets.", icon: "library", href: "/marketplace" },
+  { id: "recipes", appId: "recipes", name: "AI Recipes", tagline: "Examples of an AI agent editing video in Drift over MCP.", icon: "bot", href: "/recipes" },
   { id: "forge-effect", appId: "forge", name: "Effect Maker", tagline: "Build video effects without writing code.", icon: "sparkles", href: "/forge/new?kind=effect" },
   { id: "forge-transition", appId: "forge", name: "Transition Maker", tagline: "Craft transitions between clips.", icon: "shuffle", href: "/forge/new?kind=transition" },
   { id: "forge-audio", appId: "forge", name: "Sound Effect Maker", tagline: "Design sound effects for your edits.", icon: "audio-lines", href: "/forge/new?kind=audio" },

@@ -33,6 +33,7 @@ Studio replaces both with one "workspace" site. It has a launcher for creative t
 /themes/...       Drift Theme Maker
 /edit/...         RESERVED: Drift Web (placeholder page; COOP/COEP headers already configured for this prefix)
 /stock/...        Byte routes only (files/{token}, media/{token}, sfx/files/...); the /stock/* JSON endpoints were removed, browse and install go through /marketplace
+/recipes/...      Drift AI Recipes gallery and recipe pages (shell); data from /api/v1/recipes, files from /api/v1/recipes/files/...
 /account/...      sign in/up, profile, sessions, tokens, connected devices
 /api/v1/...       public REST API (OpenAPI generated)
 /api/v1/marketplace/...  unified marketplace for signed Drift clients and the web app (see marketplace.md)

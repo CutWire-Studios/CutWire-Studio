@@ -4909,6 +4909,82 @@
         }
       }
     },
+    "/api/v1/recipes": {
+      "get": {
+        "tags": [
+          "Recipes"
+        ],
+        "operationId": "GetRecipes",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipeLibraryDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/recipes/files/{path}": {
+      "get": {
+        "tags": [
+          "Recipes"
+        ],
+        "operationId": "GetRecipeFile",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "206": {
+            "description": "Partial Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "head": {
+        "tags": [
+          "Recipes"
+        ],
+        "operationId": "GetRecipeFile",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "206": {
+            "description": "Partial Content"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/v1/account/profile": {
       "get": {
         "tags": [
@@ -8928,6 +9004,362 @@
           }
         }
       },
+      "RecipeCreditDto": {
+        "required": [
+          "file",
+          "title",
+          "author",
+          "source",
+          "license"
+        ],
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      },
+      "RecipeDemoDto": {
+        "required": [
+          "aspect",
+          "width",
+          "height",
+          "durationSec",
+          "videoUrl",
+          "videoBytes",
+          "posterUrl",
+          "posterWidth",
+          "posterHeight"
+        ],
+        "type": "object",
+        "properties": {
+          "aspect": {
+            "type": "string"
+          },
+          "width": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "height": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "durationSec": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "videoUrl": {
+            "type": "string"
+          },
+          "videoBytes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "posterUrl": {
+            "type": "string"
+          },
+          "posterWidth": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "posterHeight": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "RecipeDownloadDto": {
+        "required": [
+          "url",
+          "fileName",
+          "bytes",
+          "sha256"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "bytes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "RecipeDto": {
+        "required": [
+          "id",
+          "version",
+          "title",
+          "summary",
+          "description",
+          "tags",
+          "features",
+          "limitations",
+          "minDrift",
+          "duration",
+          "inputs",
+          "requires",
+          "demos",
+          "producedWith",
+          "credits",
+          "download"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minDrift": {
+            "type": "string"
+          },
+          "duration": {
+            "$ref": "#/components/schemas/RecipeDurationDto"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeInputDto"
+            }
+          },
+          "requires": {
+            "$ref": "#/components/schemas/RecipeRequiresDto"
+          },
+          "demos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeDemoDto"
+            }
+          },
+          "producedWith": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RecipeProducedWithDto"
+              }
+            ]
+          },
+          "credits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeCreditDto"
+            }
+          },
+          "download": {
+            "$ref": "#/components/schemas/RecipeDownloadDto"
+          }
+        }
+      },
+      "RecipeDurationDto": {
+        "required": [
+          "min",
+          "max",
+          "default"
+        ],
+        "type": "object",
+        "properties": {
+          "min": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "max": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "default": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d\u002B)?(?:[eE][\u002B-]?\\d\u002B)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "RecipeInputDto": {
+        "required": [
+          "key",
+          "type",
+          "label",
+          "required"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RecipeLibraryDto": {
+        "required": [
+          "available",
+          "repo",
+          "recipes"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "repo": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "recipes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecipeDto"
+            }
+          }
+        }
+      },
+      "RecipeProducedWithDto": {
+        "required": [
+          "drift",
+          "date"
+        ],
+        "type": "object",
+        "properties": {
+          "drift": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      },
+      "RecipeRequiresDto": {
+        "required": [
+          "addons",
+          "optionalAddons",
+          "procedurals",
+          "billable"
+        ],
+        "type": "object",
+        "properties": {
+          "addons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "optionalAddons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "procedurals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "billable": {
+            "type": "boolean"
+          }
+        }
+      },
       "RecoveryCodesResponse": {
         "required": [
           "recoveryCodes"
@@ -9878,6 +10310,9 @@
     },
     {
       "name": "Marketplace"
+    },
+    {
+      "name": "Recipes"
     },
     {
       "name": "Profile"

@@ -157,7 +157,7 @@ public sealed class SecurityHeadersMiddleware(
     IReadOnlyList<AppHost> hosts,
     IHostEnvironment environment)
 {
-    private static readonly string[] BytesPrefixes = ["/files", "/api/v1/stock/files", "/api/v1/stock/media", "/api/v1/stock/sfx/files"];
+    private static readonly string[] BytesPrefixes = ["/files", "/api/v1/stock/files", "/api/v1/stock/media", "/api/v1/stock/sfx/files", "/api/v1/recipes/files"];
     private static readonly string[] ApiPrefixes = ["/api", "/connect", "/mcp", "/.well-known"];
 
     private readonly SecurityHeadersOptions _o = options.Value;

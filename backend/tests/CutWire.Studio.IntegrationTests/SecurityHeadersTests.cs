@@ -112,6 +112,7 @@ public sealed class SecurityHeadersTests : IDisposable
     [InlineData("/api/v1/stock/files/token", "same-origin")]
     [InlineData("/api/v1/stock/media/token", "same-origin")]
     [InlineData("/api/v1/stock/sfx/files/previews/a.opus", "same-origin")]
+    [InlineData("/api/v1/recipes/files/a/demo.mp4", "same-origin")]
     public async Task ByteRoutes_AreSandboxed(string path, string corp)
     {
         var response = await _factory.Browser().GetAsync(path, Ct);

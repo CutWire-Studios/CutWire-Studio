@@ -78,6 +78,7 @@ api.MapSynth();
 api.MapThemeDrafts();
 api.MapStockMedia();
 api.MapMarketplace();
+api.MapRecipes();
 var account = api.MapGroup("/account");
 account.MapProfile();
 account.MapTwoFactor();
