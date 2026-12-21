@@ -7,8 +7,10 @@ using CutWire.Studio.Infrastructure.Blobs;
 using CutWire.Studio.Infrastructure.Forge;
 using CutWire.Studio.Infrastructure.Identity;
 using CutWire.Studio.Application.Forge;
+using CutWire.Studio.Application.Recipes;
 using CutWire.Studio.Infrastructure.Jobs;
 using CutWire.Studio.Infrastructure.Persistence;
+using CutWire.Studio.Infrastructure.Recipes;
 using CutWire.Studio.Infrastructure.Stock;
 using CutWire.Studio.Infrastructure.Time;
 using Microsoft.EntityFrameworkCore;
@@ -73,6 +75,8 @@ public static class DependencyInjection
         services.AddHttpClient<IChatModel, WorkersAiChatModel>();
 
         services.AddStock(configuration);
+        services.AddOptions<RecipesOptions>().Bind(configuration.GetSection(RecipesOptions.Section));
+        services.AddSingleton<FileRecipeSource>();
         services.AddStudioIdentity(configuration, environment);
 
         return services;
