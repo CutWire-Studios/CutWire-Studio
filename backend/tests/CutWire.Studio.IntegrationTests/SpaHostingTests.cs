@@ -107,6 +107,23 @@ public sealed class SpaHostingTests : IDisposable
         response.Headers.GetValues("Cross-Origin-Embedder-Policy").ShouldBe(["require-corp"]);
     }
 
+    [Fact]
+    public async Task Edit_WorkerAndWasmAssets_GetIsolationHeadersAndWasmType()
+    {
+        _factory.WriteSpa("edit/assets/worker.abc123.js", "self.onmessage=()=>{}");
+        _factory.WriteSpa("edit/assets/core.abc123.wasm", "\0asm");
+
+        foreach (var path in new[] { "/edit/assets/worker.abc123.js", "/edit/assets/core.abc123.wasm" })
+        {
+            var (response, _) = await Get(path);
+
+            response.StatusCode.ShouldBe(HttpStatusCode.OK);
+            response.Headers.GetValues("Cross-Origin-Embedder-Policy").ShouldBe(["require-corp"]);
+        }
+
+        (await Get("/edit/assets/core.abc123.wasm")).Response.Content.Headers.ContentType!.MediaType.ShouldBe("application/wasm");
+    }
+
     [Theory]
     [InlineData("/")]
     [InlineData("/forge")]

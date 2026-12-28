@@ -44,7 +44,7 @@ public sealed class SecurityHeadersTests : IDisposable
         csp.ShouldNotContain("'unsafe-eval'");
         csp.ShouldNotContain("script-src 'self' 'unsafe-inline'");
         var script = csp.Split("; ").Single(d => d.StartsWith("script-src ", StringComparison.Ordinal));
-        script.ShouldBe(app == "forge" ? "script-src 'self' 'wasm-unsafe-eval'" : "script-src 'self'");
+        script.ShouldBe(app is "forge" or "edit" ? "script-src 'self' 'wasm-unsafe-eval'" : "script-src 'self'");
         response.Headers.Contains("Content-Security-Policy-Report-Only").ShouldBeFalse();
         One(response, "Reporting-Endpoints").ShouldBe("csp-endpoint=\"/api/v1/csp-report\"");
     }

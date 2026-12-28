@@ -105,13 +105,23 @@ public class SecurityHeaderRulesTests
     }
 
     [Fact]
-    public void OnlyForge_AllowsWebAssembly()
+    public void OnlyForgeAndEdit_AllowWebAssembly()
     {
         var policies = Policies();
 
-        policies.Spa(Host("forge")).ShouldContain("script-src 'self' 'wasm-unsafe-eval'");
-        foreach (var dir in new[] { "shell", "themes", "edit" })
+        foreach (var dir in new[] { "forge", "edit" })
+            policies.Spa(Host(dir)).ShouldContain("script-src 'self' 'wasm-unsafe-eval'");
+        foreach (var dir in new[] { "shell", "themes" })
             policies.Spa(Host(dir)).ShouldNotContain("wasm-unsafe-eval");
+    }
+
+    [Fact]
+    public void Edit_KeepsStrictConnectAndMicrophone()
+    {
+        var policies = Policies();
+
+        policies.Spa(Host("edit")).ShouldContain("connect-src 'self';");
+        policies.Permissions(Host("edit")).ShouldContain("microphone=()");
     }
 
     [Fact]

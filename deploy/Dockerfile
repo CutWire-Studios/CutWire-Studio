@@ -14,6 +14,26 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
     pnpm install --frozen-lockfile
 RUN pnpm -r build
 
+# Drift Web is built in CutWire-Studios/Drift-Web; its release tarball has index.html at the root.
+# Update the hash with the version: sha256sum drift-web-<version>.tar.gz
+ARG DRIFT_WEB_VERSION=0.1.0
+ARG DRIFT_WEB_SHA256=
+RUN set -eux; \
+    if [ -z "${DRIFT_WEB_SHA256}" ]; then \
+      echo "DRIFT_WEB_SHA256 is empty: set the sha256 of drift-web-${DRIFT_WEB_VERSION}.tar.gz (build-arg or the ARG default)" >&2; \
+      exit 1; \
+    fi; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates curl; \
+    rm -rf /var/lib/apt/lists/*; \
+    curl -fsSL -o /tmp/drift-web.tar.gz \
+      "https://github.com/CutWire-Studios/Drift-Web/releases/download/v${DRIFT_WEB_VERSION}/drift-web-${DRIFT_WEB_VERSION}.tar.gz"; \
+    echo "${DRIFT_WEB_SHA256}  /tmp/drift-web.tar.gz" | sha256sum -c -; \
+    mkdir -p /src/web/dist/edit; \
+    tar -xzf /tmp/drift-web.tar.gz -C /src/web/dist/edit; \
+    test -f /src/web/dist/edit/index.html; \
+    rm /tmp/drift-web.tar.gz
+
 # dotnet/sdk:10.0
 FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:bef136a371963aaa46ec97882845ef6f54dec15728bb4b128b1c2a400ffbc9b4 AS backend
 WORKDIR /src/backend

@@ -21,8 +21,8 @@ describe("registry", () => {
     expect(forge).toHaveLength(3)
   })
 
-  it("reserves edit as coming soon", () => {
-    expect(getApp("edit")?.status).toBe("coming-soon")
+  it("serves edit as live", () => {
+    expect(getApp("edit")?.status).toBe("live")
   })
 
   it("groups every tile exactly once", () => {

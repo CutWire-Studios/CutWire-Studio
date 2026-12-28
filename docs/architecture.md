@@ -5,7 +5,7 @@ CutWire runs two separate web apps today:
 - **Drift Forge** (`CutWire-Tinker`: React 19, Bun/Hono). It only stores effects in the browser's IndexedDB, so nothing can be shared or rated. Its MCP server works on throwaway server-side copies, so it can't edit a user's real project.
 - **CutWire Marketplace** (`CutWire-Marketplace`: Vue 3, Go/PocketBase). It serves stock media, SFX and Drift Assets through an API that is hard to extend.
 
-Studio replaces both with one "workspace" site. It has a launcher for creative tools, a community hub where people share content (with votes, mostly automatic moderation and strict quality gates), Forge with a cloud library and an MCP that works, a new Drift Theme Maker, CutWire Synth, and space reserved for Drift Web and future tools. The old marketplace stays live for older Drift clients. Its API is not reused; the new API is designed from scratch.
+Studio replaces both with one "workspace" site. It has a launcher for creative tools, a community hub where people share content (with votes, mostly automatic moderation and strict quality gates), Forge with a cloud library and an MCP that works, a new Drift Theme Maker, CutWire Synth, Drift Web (served from a separate repo's release) and space for future tools. The old marketplace stays live for older Drift clients. Its API is not reused; the new API is designed from scratch.
 
 ## Decisions (confirmed)
 | Topic | Choice |
@@ -31,7 +31,7 @@ Studio replaces both with one "workspace" site. It has a launcher for creative t
 /community/...    browse, item pages, profiles, upload, moderation (/community/mod)
 /forge/...        Forge (effect | transition | sound effect makers via ?kind=)
 /themes/...       Drift Theme Maker
-/edit/...         RESERVED: Drift Web (placeholder page; COOP/COEP headers already configured for this prefix)
+/edit/...         Drift Web (prebuilt static app from the Drift-Web repo release; COOP/COEP headers on this prefix)
 /stock/...        Byte routes only (files/{token}, media/{token}, sfx/files/...); the /stock/* JSON endpoints were removed, browse and install go through /marketplace
 /recipes/...      Drift AI Recipes gallery and recipe pages (shell); data from /api/v1/recipes, files from /api/v1/recipes/files/...
 /account/...      sign in/up, profile, sessions, tokens, connected devices
@@ -41,7 +41,7 @@ Studio replaces both with one "workspace" site. It has a launcher for creative t
 /mcp              Forge MCP (streamable HTTP, OAuth 2.1 protected)
 /files/{sha256}   blob downloads (immutable, Range support)
 ```
-**Adding a tool** means: one entry in `web/packages/apps/registry.ts`, one SPA under `web/apps/<id>`, and one `AppHost` entry on the backend (prefix, SPA fallback, optional headers). The `/edit` entry ships as `status: "coming-soon"`.
+**Adding a tool** means: one entry in `web/packages/apps/registry.ts`, one SPA under `web/apps/<id>`, and one `AppHost` entry on the backend (prefix, SPA fallback, optional headers). `/edit` is the exception: it has no SPA under `web/apps`. `deploy/Dockerfile` downloads the pinned `drift-web-<version>.tar.gz` release of `CutWire-Studios/Drift-Web`, verifies its sha256 and unpacks it to `web/dist/edit` before the backend embeds `web/dist`.
 
 ## Repository layout (`/home/suhasdissa/Projects/CutWire-Studio`, `git init`)
 ```
@@ -60,7 +60,6 @@ web/                   pnpm workspace
   apps/shell           launcher + account + community + stock (one SPA, routes /, /community, /account, /stock)
   apps/forge           moved from CutWire-Tinker/src (features, services, state)
   apps/themes          Drift Theme Maker
-  apps/edit            placeholder ("Drift Web, coming soon")
 deploy/Dockerfile      multi-stage: pnpm build -> dotnet publish single-file -> runtime image (with ffmpeg + yt-dlp)
 docs/                  architecture.md, api.md, quality-gates.md, asset-kinds.md
 ```
@@ -230,6 +229,6 @@ Each agent prompt contains: the scope (directories it owns), the relevant sectio
 
 ## Out of scope / follow-ups
 - Drift uses `/api/v1/marketplace` (signed requests; see `marketplace.md`). The old marketplace stays live for older Drift clients.
-- Drift Web itself (only `/edit` is reserved, with COOP/COEP).
+- Drift Web itself (built in `CutWire-Studios/Drift-Web`; Studio only serves its release at `/edit`, with COOP/COEP).
 - Language packs: Drift can't load translations at runtime yet (embedded `.qm` only). The kind is defined in the registry but disabled.
 - Offsite backups: there are no backups on edge1 today. Recommend nightly `pg_dump` + restic of `blobs`; the target still needs to be decided.
