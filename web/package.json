@@ -10,7 +10,7 @@
     "lint": "pnpm -r --if-present run lint"
   },
   "devDependencies": {
-    "oxlint": "^1.93.0",
-    "typescript": "^7.0.2"
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2"
   }
 }
