@@ -17,7 +17,7 @@ RUN pnpm -r build
 # Drift Web is built in CutWire-Studios/Drift-Web; its release tarball has index.html at the root.
 # Update the hash with the version: sha256sum drift-web-<version>.tar.gz
 ARG DRIFT_WEB_VERSION=0.1.0
-ARG DRIFT_WEB_SHA256=
+ARG DRIFT_WEB_SHA256=66e486ac1f4af42ebb609944bc74cb9ec84bc1f5b33b64158aef8b2c2f182692
 RUN set -eux; \
     if [ -z "${DRIFT_WEB_SHA256}" ]; then \
       echo "DRIFT_WEB_SHA256 is empty: set the sha256 of drift-web-${DRIFT_WEB_VERSION}.tar.gz (build-arg or the ARG default)" >&2; \
