@@ -39,11 +39,11 @@ export const apps: readonly AppEntry[] = [
   {
     id: "edit",
     name: "Drift Web",
-    tagline: "Edit videos in your browser with Drift.",
+    tagline: "Quick video and audio edits in your browser.",
     path: "/edit",
     icon: "clapperboard",
     accent: "drift",
-    status: "coming-soon",
+    status: "live",
     category: "create",
   },
   {
@@ -111,7 +111,7 @@ export const apps: readonly AppEntry[] = [
 type TileSpec = Omit<TileEntry, "accent" | "status" | "category"> & { category?: AppCategory }
 
 const tileSpecs: readonly TileSpec[] = [
-  { id: "edit", appId: "edit", name: "Edit Videos", tagline: "Drift Web, the Drift editor in your browser.", icon: "clapperboard", href: "/edit" },
+  { id: "edit", appId: "edit", name: "Edit Videos", tagline: "Quick video and audio edits in your browser.", icon: "clapperboard", href: "/edit" },
   { id: "community", appId: "community", name: "Community", tagline: "Browse and share effects, transitions and themes.", icon: "users", href: "/community" },
   { id: "marketplace", appId: "marketplace", name: "Marketplace", tagline: "Stock footage, music, sound effects and Drift assets.", icon: "library", href: "/marketplace" },
   { id: "recipes", appId: "recipes", name: "AI Recipes", tagline: "Examples of an AI agent editing video in Drift over MCP.", icon: "bot", href: "/recipes" },

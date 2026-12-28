@@ -90,6 +90,9 @@ public sealed class SecurityPolicies
                 directives["connect-src"] = $"'self' https: {string.Join(' ', LocalHttp)}";
             }
 
+            // Drift Web: the editor core is WebAssembly. It only fetches same-origin files, so connect-src stays 'self'.
+            if (host.Dir == "edit") directives["script-src"] = "'self' 'wasm-unsafe-eval'";
+
             Apply(directives, options.SpaCsp);
             options.Apps.TryGetValue(host.Dir, out var app);
             if (app is not null) Apply(directives, app.Csp);
